@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bophelong Medical Centre | Kwa Thema, Springs</title>
+<meta name="description" content="Bophelong Medical Centre — private multi-discipline healthcare in Kwa Thema, Springs. Pharmacist, GP, Dentist, Optometrist, Ear Syringing and more."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+<style>
+/* ═══════════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════════ */
+:root{
+  --g:        #2A7A56;
+  --g1:       #1E5C3F;
+  --g2:       #38A371;
+  --gp:       #EAF5EE;
+  --y:        #C8A02A;
+  --y1:       #A07A12;
+  --y2:       #ECC84A;
+  --yp:       #FBF6E2;
+  --n:        #111827;
+  --n1:       #1F2937;
+  --n2:       #374151;
+  --s:        #6B7280;
+  --w:        #FFFFFF;
+  --ow:       #F8F9FA;
+  --b:        rgba(0,0,0,0.08);
+  --hbg:      #0D1520;
+  --fbg:      #0A1018;
+  --r:        4px;
+
+  --fd: 'Playfair Display', Georgia, serif;
+  --fb: 'Outfit', sans-serif;
+
+  --expo: cubic-bezier(0.16,1,0.3,1);
+  --bounce: cubic-bezier(0.34,1.56,0.64,1);
+  --snap: cubic-bezier(0.87,0,0.13,1);
+}
+
+/* ═══════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;-webkit-font-smoothing:antialiased;}
+body{font-family:var(--fb);background:var(--ow);color:var(--n);overflow-x:hidden;cursor:none;}
+img{display:block;max-width:100%;height:auto;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{border:none;background:none;font-family:var(--fb);cursor:none;}
+input,select,textarea{font-family:var(--fb);}
+
+/* ═══════════════════════════════════════════════
+   ACCESSIBILITY
+═══════════════════════════════════════════════ */
+.skip{position:fixed;top:-100px;left:1rem;z-index:9999;background:var(--g);color:var(--w);padding:.6rem 1.2rem;border-radius:var(--r);font-size:.85rem;font-weight:500;transition:top .3s;}
+.skip:focus{top:1rem;}
+:focus-visible{outline:2.5px solid var(--g);outline-offset:3px;border-radius:2px;}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}
+  .rv,.rl,.rr,.rs{opacity:1!important;transform:none!important;}
+}
+
+/* ═══════════════════════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════════════════════ */
+#cd,#cr{position:fixed;border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
+#cd{width:7px;height:7px;background:var(--g);transition:width .2s,height .2s,background .2s;}
+#cr{width:34px;height:34px;border:1.5px solid var(--g);transition:border-color .3s;}
+body.cursor-hover #cd{width:12px;height:12px;background:var(--y);}
+body.cursor-hover #cr{border-color:var(--y);width:48px;height:48px;}
+
+/* ═══════════════════════════════════════════════
+   SCROLL PROGRESS
+═══════════════════════════════════════════════ */
+#spb{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--g),var(--y));z-index:1001;transition:width .08s linear;}
+
+/* ═══════════════════════════════════════════════
+   HEADER / NAV
+═══════════════════════════════════════════════ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  background:var(--hbg);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(1.5rem,5vw,3.5rem);
+  height:68px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  transition:box-shadow .4s;
+}
+header.sc{box-shadow:0 4px 40px rgba(0,0,0,.5);}
+
+.logo{display:flex;align-items:center;gap:.7rem;color:var(--w);}
+.logo-cross{width:36px;height:36px;flex-shrink:0;}
+.logo-name{line-height:1.1;}
+.logo-name strong{display:block;font-family:var(--fd);font-size:1.15rem;font-weight:500;letter-spacing:.01em;}
+.logo-name span{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45);}
+
+nav{display:flex;align-items:center;gap:1.8rem;}
+nav a{
+  font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);
+  position:relative;padding-bottom:2px;transition:color .3s;
+}
+nav a::after{
+  content:'';position:absolute;bottom:0;left:0;height:1px;width:0;
+  background:var(--y);transition:width .35s var(--expo);
+}
+nav a:hover{color:var(--w);}
+nav a:hover::after{width:100%;}
+.nav-book{
+  background:var(--g);color:var(--w)!important;
+  padding:.48rem 1.2rem;border-radius:var(--r);font-size:.76rem!important;
+  letter-spacing:.08em;transition:background .3s,transform .25s var(--bounce)!important;
+}
+.nav-book:hover{background:var(--g2)!important;transform:translateY(-2px)!important;}
+.nav-book::after{display:none!important;}
+
+.burger{display:none;flex-direction:column;gap:5px;padding:4px;}
+.burger span{display:block;width:22px;height:1.5px;background:var(--w);transition:transform .35s,opacity .3s;}
+
+.mnav{
+  display:none;position:fixed;inset:0;background:var(--hbg);z-index:850;
+  flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
+  opacity:0;pointer-events:none;transform:translateY(-16px);
+  transition:opacity .4s var(--expo),transform .4s var(--expo);
+}
+.mnav.open{opacity:1;pointer-events:auto;transform:translateY(0);}
+.mnav a{font-family:var(--fd);font-size:2.4rem;font-weight:400;color:var(--w);transition:color .3s;}
+.mnav a:hover{color:var(--g2);}
+
+/* ═══════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════ */
+.hero{
+  min-height:100svh;padding-top:68px;
+  display:grid;grid-template-columns:1fr 1fr;
+  overflow:hidden;position:relative;
+}
+.hero-l{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(3rem,8vw,6rem) clamp(2rem,5vw,5rem);
+  position:relative;z-index:2;
+}
+.hero-tag{
+  display:flex;align-items:center;gap:.7rem;margin-bottom:1.5rem;
+  opacity:0;animation:fu .8s var(--expo) .15s forwards;
+}
+.hero-tag::before{content:'';display:block;width:28px;height:1px;background:var(--y);}
+.hero-tag span{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--s);}
+.hero h1{
+  font-family:var(--fd);font-size:clamp(3rem,5.5vw,5.2rem);
+  font-weight:400;line-height:1.07;color:var(--n);
+  opacity:0;animation:fu .9s var(--expo) .35s forwards;
+}
+.hero h1 em{font-style:italic;color:var(--g);}
+.hero-sub{
+  font-size:.95rem;line-height:1.8;color:var(--s);
+  max-width:420px;margin-top:1.6rem;
+  opacity:0;animation:fu .9s var(--expo) .55s forwards;
+}
+.hero-acts{
+  display:flex;gap:1rem;margin-top:2.2rem;flex-wrap:wrap;
+  opacity:0;animation:fu .9s var(--expo) .75s forwards;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:.55rem;
+  padding:.8rem 1.6rem;border-radius:var(--r);
+  font-size:.82rem;font-weight:500;letter-spacing:.06em;
+  position:relative;overflow:hidden;transition:transform .3s var(--bounce),box-shadow .3s;
+}
+.btn::before{
+  content:'';position:absolute;inset:0;
+  transform:translateX(-101%);transition:transform .4s var(--expo);
+}
+.btn:hover::before{transform:translateX(0);}
+.btn:hover{transform:translateY(-2px);}
+.btn span,.btn svg{position:relative;z-index:1;}
+.btn-p{background:var(--g);color:var(--w);}
+.btn-p::before{background:var(--g2);}
+.btn-p:hover{box-shadow:0 8px 28px rgba(42,122,86,.35);}
+.btn-o{border:1.5px solid rgba(17,24,39,.15);color:var(--n);}
+.btn-o::before{background:var(--gp);}
+.btn-o:hover{border-color:var(--g);}
+
+.hero-r{position:relative;overflow:hidden;}
+.hero-img-wrap{
+  position:absolute;inset:0;
+  clip-path:polygon(7% 0,100% 0,100% 100%,0% 100%);
+}
+.hero-img-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  transform:scale(1.1);animation:hz 14s ease-in-out infinite alternate;
+}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,21,32,.15),rgba(42,122,86,.1));}
+.hero-badge{
+  position:absolute;bottom:2.5rem;left:-1.5rem;
+  background:var(--w);border-radius:6px;padding:1.1rem 1.4rem;
+  box-shadow:0 20px 60px rgba(0,0,0,.14);
+  display:flex;align-items:center;gap:.9rem;
+  opacity:0;animation:bp .8s var(--bounce) 1.1s forwards;
+}
+.hbadge-icon{
+  width:40px;height:40px;border-radius:50%;background:var(--gp);
+  display:flex;align-items:center;justify-content:center;color:var(--g);flex-shrink:0;
+}
+.hbadge-txt strong{display:block;font-size:1.35rem;font-family:var(--fd);color:var(--n);line-height:1;}
+.hbadge-txt span{font-size:.68rem;color:var(--s);letter-spacing:.06em;}
+
+@keyframes fu{to{opacity:1;transform:translateY(0);}from{opacity:0;transform:translateY(28px);}}
+@keyframes hz{from{transform:scale(1.1);}to{transform:scale(1);}}
+@keyframes bp{from{opacity:0;transform:translate(0,18px) scale(.92);}to{opacity:1;transform:translate(0,0) scale(1);}}
+
+/* ═══════════════════════════════════════════════
+   MARQUEE
+═══════════════════════════════════════════════ */
+.mq{background:var(--n1);overflow:hidden;padding:.9rem 0;border-top:1px solid rgba(255,255,255,.05);}
+.mq-track{display:flex;width:max-content;animation:mq 28s linear infinite;}
+.mq-item{
+  display:flex;align-items:center;gap:1.4rem;
+  padding:0 2.2rem;color:rgba(255,255,255,.45);
+  font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;
+}
+.mq-dot{width:4px;height:4px;border-radius:50%;background:var(--y);flex-shrink:0;}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ═══════════════════════════════════════════════
+   SECTION COMMONS
+═══════════════════════════════════════════════ */
+section{padding:clamp(5rem,10vw,9rem) clamp(1.5rem,5vw,3.5rem);}
+.eyebrow{display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem;}
+.eyebrow::before{content:'';display:block;width:22px;height:1px;background:var(--y);}
+.eyebrow span{font-size:.67rem;letter-spacing:.22em;text-transform:uppercase;color:var(--y);}
+.sec-title{font-family:var(--fd);font-size:clamp(2.1rem,4vw,3.5rem);font-weight:400;line-height:1.1;color:var(--n);}
+.sec-title em{font-style:italic;color:var(--g);}
+
+/* ═══════════════════════════════════════════════
+   SCROLL REVEALS
+═══════════════════════════════════════════════ */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s var(--expo),transform .9s var(--expo);}
+.rl{opacity:0;transform:translateX(-44px);transition:opacity .9s var(--expo),transform .9s var(--expo);}
+.rr{opacity:0;transform:translateX(44px);transition:opacity .9s var(--expo),transform .9s var(--expo);}
+.rs{opacity:0;transform:scale(.94);transition:opacity .9s var(--expo),transform .9s var(--expo);}
+.rv.on,.rl.on,.rr.on,.rs.on{opacity:1;transform:none;}
+[data-d="1"]{transition-delay:.08s;}
+[data-d="2"]{transition-delay:.16s;}
+[data-d="3"]{transition-delay:.24s;}
+[data-d="4"]{transition-delay:.32s;}
+[data-d="5"]{transition-delay:.40s;}
+[data-d="6"]{transition-delay:.48s;}
+
+/* ═══════════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════════ */
+.about{
+  background:var(--w);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(3rem,6vw,6rem);align-items:center;
+}
+.about-vis{position:relative;height:500px;}
+.ab-main{position:absolute;top:0;left:0;width:72%;height:83%;object-fit:cover;border-radius:6px;}
+.ab-acc{
+  position:absolute;bottom:0;right:0;width:52%;height:52%;
+  object-fit:cover;border-radius:6px;border:5px solid var(--w);
+}
+.ab-stat{
+  position:absolute;top:42%;left:57%;transform:translate(-50%,-50%);
+  background:var(--n);color:var(--w);
+  padding:1.25rem 1.6rem;border-radius:6px;text-align:center;min-width:120px;
+}
+.ab-stat strong{display:block;font-family:var(--fd);font-size:2.4rem;font-weight:400;color:var(--y2);line-height:1;}
+.ab-stat span{font-size:.68rem;letter-spacing:.1em;color:rgba(255,255,255,.55);}
+.about-content p{font-size:.93rem;line-height:1.82;color:var(--s);margin-top:1.4rem;}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:2.2rem;}
+.pillar{
+  border:1px solid var(--b);border-left:3px solid var(--g);
+  padding:.9rem 1.1rem;border-radius:var(--r);
+}
+.pillar strong{display:block;font-size:.82rem;font-weight:600;margin-bottom:.2rem;}
+.pillar span{font-size:.75rem;color:var(--s);line-height:1.5;}
+
+/* ═══════════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════════ */
+.services{background:var(--ow);}
+.svc-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:3rem;flex-wrap:wrap;gap:1.5rem;
+}
+.svc-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5px;background:var(--b);border:1px solid var(--b);
+  border-radius:6px;overflow:hidden;
+}
+.svc-card{
+  background:var(--w);padding:2.2rem 1.8rem;
+  position:relative;overflow:hidden;transition:background .4s;
+}
+.svc-card::after{
+  content:'';position:absolute;bottom:0;left:0;
+  height:3px;width:0;background:var(--g);
+  transition:width .5s var(--expo);
+}
+.svc-card:hover::after{width:100%;}
+.svc-card:hover{background:var(--gp);}
+.svc-icon{
+  width:48px;height:48px;border-radius:50%;background:var(--gp);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--g);margin-bottom:1.3rem;
+  transition:background .4s,transform .4s var(--bounce);
+}
+.svc-card:hover .svc-icon{background:var(--g);color:var(--w);transform:scale(1.1) rotate(-5deg);}
+.svc-card h3{font-family:var(--fd);font-size:1.25rem;font-weight:400;margin-bottom:.6rem;}
+.svc-card p{font-size:.84rem;line-height:1.72;color:var(--s);}
+
+/* ═══════════════════════════════════════════════
+   DOCTORS
+═══════════════════════════════════════════════ */
+.doctors{
+  background:var(--n);
+  position:relative;overflow:hidden;
+}
+.doctors::before{
+  content:'';position:absolute;top:-200px;right:-200px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(42,122,86,.12) 0%,transparent 65%);
+  pointer-events:none;
+}
+.doctors .eyebrow span{color:var(--y2);}
+.doctors .eyebrow::before{background:var(--y2);}
+.doctors .sec-title{color:var(--w);}
+.doctors .sec-title em{color:var(--g2);}
+.doc-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem;margin-top:3rem;
+}
+.doc-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:8px;overflow:hidden;
+  transition:transform .4s var(--expo),border-color .4s,box-shadow .4s;
+  position:relative;
+}
+.doc-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(42,122,86,.08),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.doc-card:hover{transform:translateY(-6px);border-color:rgba(42,122,86,.4);box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.doc-card:hover::before{opacity:1;}
+.doc-card-top{
+  background:linear-gradient(135deg,var(--g1),var(--g));
+  padding:1.8rem 1.5rem 1.2rem;
+  position:relative;
+}
+.doc-avatar{
+  width:64px;height:64px;border-radius:50%;
+  background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--w);margin-bottom:1rem;
+  font-family:var(--fd);font-size:1.5rem;font-weight:400;
+}
+.doc-role{
+  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.6);margin-bottom:.3rem;
+}
+.doc-name{font-family:var(--fd);font-size:1.05rem;font-weight:400;color:var(--w);line-height:1.25;}
+.doc-badge{
+  position:absolute;top:1rem;right:1rem;
+  background:var(--y);color:var(--n);
+  font-size:.58rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:.25rem .6rem;border-radius:20px;
+}
+.doc-card-body{padding:1.25rem 1.5rem;}
+.doc-info{display:flex;flex-direction:column;gap:.7rem;}
+.doc-info-row{display:flex;align-items:flex-start;gap:.65rem;}
+.doc-info-icon{width:30px;height:30px;border-radius:50%;background:rgba(42,122,86,.1);display:flex;align-items:center;justify-content:center;color:var(--g2);flex-shrink:0;}
+.doc-info-row div span{display:block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.15rem;}
+.doc-info-row div p{font-size:.8rem;color:rgba(255,255,255,.75);line-height:1.5;}
+.doc-info-row div a{color:var(--g2);transition:color .3s;}
+.doc-info-row div a:hover{color:var(--y2);}
+.doc-action{
+  display:block;width:100%;margin-top:1.2rem;
+  padding:.7rem;border:1px solid rgba(42,122,86,.3);
+  border-radius:var(--r);text-align:center;
+  font-size:.78rem;font-weight:500;color:var(--g2);
+  transition:background .3s,border-color .3s,color .3s;
+}
+.doc-action:hover{background:var(--g);border-color:var(--g);color:var(--w);}
+
+/* ═══════════════════════════════════════════════
+   PHARMACY HIGHLIGHT
+═══════════════════════════════════════════════ */
+.pharma{
+  background:var(--yp);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(3rem,6vw,6rem);align-items:center;
+}
+.pharma .eyebrow span{color:var(--y1);}
+.pharma .eyebrow::before{background:var(--y1);}
+.pharma-feats{display:flex;flex-direction:column;gap:1rem;margin-top:2rem;}
+.pharma-feat{
+  display:flex;gap:.9rem;align-items:flex-start;
+  background:var(--w);padding:1.1rem 1.2rem;border-radius:6px;
+  border:1px solid rgba(200,160,42,.18);
+  transition:transform .4s var(--expo),box-shadow .4s;
+}
+.pharma-feat:hover{transform:translateX(7px);box-shadow:0 8px 24px rgba(200,160,42,.12);}
+.pharma-fi{
+  width:40px;height:40px;border-radius:50%;background:var(--yp);
+  display:flex;align-items:center;justify-content:center;color:var(--y1);flex-shrink:0;
+}
+.pharma-feat h4{font-size:.85rem;font-weight:600;margin-bottom:.2rem;}
+.pharma-feat p{font-size:.78rem;color:var(--s);line-height:1.5;}
+.pharma-img{height:480px;border-radius:6px;overflow:hidden;position:relative;}
+.pharma-img img{width:100%;height:100%;object-fit:cover;}
+
+/* ═══════════════════════════════════════════════
+   STATS BAND
+═══════════════════════════════════════════════ */
+.stats{
+  background:var(--g);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2rem;padding:3.5rem clamp(1.5rem,5vw,3.5rem);text-align:center;
+}
+.stat-i strong{
+  display:block;font-family:var(--fd);font-size:clamp(2.2rem,3.5vw,3.5rem);
+  font-weight:400;color:var(--y2);line-height:1;
+}
+.stat-i span{font-size:.75rem;letter-spacing:.1em;color:rgba(255,255,255,.75);}
+
+/* ═══════════════════════════════════════════════
+   LOCATION
+═══════════════════════════════════════════════ */
+.location{
+  background:var(--w);
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+}
+.loc-content{
+  padding:clamp(3rem,8vw,6rem) clamp(2rem,5vw,5rem);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.loc-items{display:flex;flex-direction:column;gap:1.6rem;margin-top:2.2rem;}
+.loc-item{display:flex;gap:1.1rem;align-items:flex-start;}
+.loc-icon{
+  width:44px;height:44px;background:var(--gp);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--g);flex-shrink:0;
+}
+.loc-item h4{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--s);margin-bottom:.3rem;}
+.loc-item p{font-size:.9rem;line-height:1.65;color:var(--n);}
+.loc-item a{color:var(--g);text-decoration:underline;text-underline-offset:3px;transition:color .3s;}
+.loc-item a:hover{color:var(--g2);}
+.map-wrap{position:relative;overflow:hidden;min-height:480px;}
+.map-wrap iframe{width:100%;height:100%;border:none;filter:saturate(.88) contrast(.96);}
+
+/* ═══════════════════════════════════════════════
+   BOOKING SECTION
+═══════════════════════════════════════════════ */
+.booking{
+  background:var(--ow);
+  padding:clamp(5rem,10vw,9rem) clamp(1.5rem,5vw,3.5rem);
+  position:relative;overflow:hidden;
+}
+.booking::after{
+  content:'';position:absolute;bottom:-250px;left:-250px;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(42,122,86,.05) 0%,transparent 65%);
+  pointer-events:none;
+}
+.booking-layout{
+  display:grid;grid-template-columns:1fr 1.2fr;
+  gap:clamp(3rem,6vw,6rem);align-items:start;
+  max-width:1100px;margin:0 auto;
+}
+.booking-info p{font-size:.92rem;line-height:1.82;color:var(--s);margin-top:1.4rem;max-width:400px;}
+.bk-pts{display:flex;flex-direction:column;gap:.9rem;margin-top:1.8rem;}
+.bk-pt{display:flex;gap:.8rem;align-items:flex-start;font-size:.82rem;color:var(--s);line-height:1.6;}
+.bk-pi{
+  width:32px;height:32px;border-radius:50%;background:var(--gp);
+  display:flex;align-items:center;justify-content:center;color:var(--g);flex-shrink:0;
+}
+.bk-maplink{
+  display:inline-flex;align-items:center;gap:.5rem;
+  margin-top:1.8rem;font-size:.8rem;color:var(--g);
+  border-bottom:1px solid rgba(42,122,86,.3);padding-bottom:2px;
+  transition:color .3s,border-color .3s;
+}
+.bk-maplink:hover{color:var(--g2);border-color:var(--g2);}
+
+/* Card */
+.bk-card{
+  background:var(--w);border:1px solid var(--b);
+  border-radius:10px;overflow:hidden;
+  box-shadow:0 24px 80px rgba(0,0,0,.07);
+}
+.bk-card-hd{
+  background:var(--hbg);padding:1.1rem 1.8rem;
+  display:flex;align-items:center;gap:.8rem;
+  color:var(--w);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+}
+
+/* Step indicator */
+.step-ind{display:flex;align-items:center;padding:1.4rem 1.8rem 0;}
+.step-it{display:flex;flex-direction:column;align-items:center;gap:.35rem;}
+.step-num{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--ow);border:2px solid var(--b);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:600;color:var(--s);
+  transition:background .4s,border-color .4s,color .4s;
+}
+.step-lbl{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--s);transition:color .4s;}
+.step-it.active .step-num{background:var(--g);border-color:var(--g);color:var(--w);}
+.step-it.active .step-lbl{color:var(--g);}
+.step-it.done .step-num{background:var(--gp);border-color:var(--g);color:var(--g);}
+.step-cn{flex:1;height:1.5px;background:var(--b);margin-bottom:1.3rem;position:relative;}
+.step-cn::after{
+  content:'';position:absolute;inset:0;background:var(--g);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .5s var(--expo);
+}
+.step-cn.filled::after{transform:scaleX(1);}
+
+/* Form steps */
+.fstep{padding:1.6rem 1.8rem 1.8rem;display:flex;flex-direction:column;gap:0;}
+.fstep.hidden{display:none;}
+@keyframes si{from{opacity:0;transform:translateX(16px);}to{opacity:1;transform:translateX(0);}}
+.fstep{animation:si .4s var(--expo) both;}
+.step-title{font-family:var(--fd);font-size:1.4rem;font-weight:400;color:var(--n);margin-bottom:1.3rem;}
+
+/* Fields */
+.fg{display:flex;flex-direction:column;gap:.38rem;margin-bottom:1.1rem;position:relative;}
+.flbl{font-size:.74rem;font-weight:500;letter-spacing:.05em;color:var(--n);display:flex;align-items:center;gap:.4rem;}
+.freq{color:var(--g);}
+.fwrap{position:relative;display:flex;align-items:center;}
+.ficon{position:absolute;left:.85rem;color:var(--s);opacity:.55;pointer-events:none;flex-shrink:0;}
+.fi{
+  width:100%;padding:.72rem .88rem .72rem 2.5rem;
+  border:1.5px solid var(--b);border-radius:var(--r);
+  font-size:.875rem;color:var(--n);background:var(--ow);
+  transition:border-color .3s,box-shadow .3s,background .3s;outline:none;appearance:none;
+}
+.fi:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(42,122,86,.1);background:var(--w);}
+.fi.err{border-color:#D94F4F;box-shadow:0 0 0 3px rgba(217,79,79,.08);}
+.fi.ok{border-color:var(--g);}
+.ferr{font-size:.71rem;color:#D94F4F;min-height:.95rem;}
+.fhint{font-size:.68rem;color:var(--s);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+.sel-wrap{position:relative;}
+.fsel{padding-right:2.2rem;cursor:pointer;}
+.sarr{position:absolute;right:.8rem;color:var(--s);pointer-events:none;}
+.fta{padding:.7rem .88rem;resize:vertical;min-height:80px;}
+.ta-wrap .ficon{top:.75rem;align-self:flex-start;}
+
+/* ID derived info */
+.id-dob{font-size:.74rem;color:var(--g);font-weight:500;min-height:1rem;transition:opacity .3s;}
+.id-tip-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:16px;height:16px;border-radius:50%;
+  border:1px solid var(--b);color:var(--s);background:var(--ow);
+  font-size:.6rem;transition:background .2s,color .2s;padding:0;
+}
+.id-tip-btn:hover{background:var(--gp);color:var(--g);}
+.id-tip{
+  position:absolute;top:calc(100% + .5rem);left:0;right:0;
+  background:var(--n);color:var(--w);font-size:.72rem;line-height:1.65;
+  padding:.8rem .95rem;border-radius:var(--r);
+  z-index:20;box-shadow:0 8px 28px rgba(0,0,0,.2);
+  display:none;
+}
+.id-tip.vis{display:block;animation:tooltipIn .22s var(--expo);}
+@keyframes tooltipIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+.id-tip::before{
+  content:'';position:absolute;top:-5px;left:1.4rem;
+  border-left:5px solid transparent;border-right:5px solid transparent;
+  border-bottom:5px solid var(--n);
+}
+
+/* Buttons */
+.btn-next{
+  display:inline-flex;align-items:center;gap:.55rem;justify-content:center;
+  background:var(--g);color:var(--w);
+  padding:.78rem 1.6rem;border-radius:var(--r);
+  font-size:.82rem;font-weight:500;letter-spacing:.05em;
+  margin-top:.4rem;align-self:flex-end;
+  transition:background .3s,transform .3s var(--bounce),box-shadow .3s;
+  position:relative;overflow:hidden;
+}
+.btn-next::before{content:'';position:absolute;inset:0;background:var(--g2);transform:translateX(-101%);transition:transform .4s var(--expo);}
+.btn-next:hover::before{transform:translateX(0);}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(42,122,86,.28);}
+.btn-next span,.btn-next svg{position:relative;z-index:1;}
+
+.btn-back{
+  display:inline-flex;align-items:center;gap:.48rem;
+  padding:.78rem 1.1rem;border-radius:var(--r);
+  font-size:.79rem;font-weight:500;color:var(--s);
+  border:1.5px solid var(--b);
+  transition:border-color .3s,color .3s,background .3s;
+}
+.btn-back:hover{border-color:var(--n);color:var(--n);background:var(--ow);}
+.row-btns{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-top:.6rem;}
+
+.btn-sub{
+  display:inline-flex;align-items:center;gap:.55rem;justify-content:center;
+  background:var(--n);color:var(--w);
+  padding:.78rem 1.6rem;border-radius:var(--r);
+  font-size:.82rem;font-weight:500;
+  transition:background .3s,transform .3s var(--bounce),box-shadow .3s;
+  min-width:170px;
+}
+.btn-sub:hover{background:var(--g);transform:translateY(-2px);box-shadow:0 8px 24px rgba(42,122,86,.25);}
+.btn-sub:disabled{opacity:.65;cursor:not-allowed;transform:none;}
+
+.spin{
+  display:none;width:14px;height:14px;
+  border:2px solid rgba(255,255,255,.3);border-top-color:var(--w);
+  border-radius:50%;animation:sp .7s linear infinite;
+}
+.spin.on{display:inline-block;}
+@keyframes sp{to{transform:rotate(360deg);}}
+
+/* Review */
+.rv-sub{font-size:.82rem;color:var(--s);margin-bottom:1.3rem;}
+.rv-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  border:1px solid var(--b);border-radius:var(--r);overflow:hidden;margin-bottom:1.1rem;
+}
+.rv-cell{padding:.8rem .95rem;border-bottom:1px solid var(--b);}
+.rv-cell:nth-child(odd){border-right:1px solid var(--b);background:var(--ow);}
+.rv-cell label{display:block;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--s);margin-bottom:.22rem;}
+.rv-cell span{font-size:.84rem;color:var(--n);font-weight:500;}
+.rv-cell.idc span{font-family:monospace;letter-spacing:.08em;font-size:.78rem;}
+
+.pnote{
+  display:flex;align-items:flex-start;gap:.55rem;
+  font-size:.72rem;color:var(--s);line-height:1.6;
+  background:var(--gp);border:1px solid rgba(42,122,86,.12);
+  padding:.7rem .95rem;border-radius:var(--r);margin-bottom:1.1rem;
+}
+.pnote svg{color:var(--g);flex-shrink:0;margin-top:1px;}
+
+/* Success */
+.bk-success{padding:2.8rem 1.8rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.9rem;animation:si .5s var(--expo) both;}
+.bk-success.hidden{display:none;}
+.succ-icon{
+  width:68px;height:68px;border-radius:50%;background:var(--gp);
+  display:flex;align-items:center;justify-content:center;color:var(--g);
+  animation:successPop .6s var(--bounce) .1s both;
+}
+@keyframes successPop{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+.bk-success h3{font-family:var(--fd);font-size:1.75rem;font-weight:400;color:var(--n);}
+.bk-success p{font-size:.86rem;color:var(--s);max-width:320px;line-height:1.72;}
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+footer{background:var(--fbg);color:var(--w);padding:3.5rem clamp(1.5rem,5vw,3.5rem) 1.8rem;}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+.ft-brand p{font-size:.84rem;color:rgba(255,255,255,.45);line-height:1.8;margin-top:.9rem;max-width:280px;}
+.ft-col h5{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1.1rem;}
+.ft-col ul{display:flex;flex-direction:column;gap:.55rem;}
+.ft-col ul li a{font-size:.84rem;color:rgba(255,255,255,.5);transition:color .3s;}
+.ft-col ul li a:hover{color:var(--w);}
+.ft-bottom{
+  border-top:1px solid rgba(255,255,255,.06);padding-top:1.5rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;
+}
+.ft-bottom p{font-size:.7rem;color:rgba(255,255,255,.25);}
+.ft-acc{display:flex;gap:.8rem;}
+.acc-b{
+  border:1px solid rgba(255,255,255,.1);padding:.35rem .8rem;
+  border-radius:2px;font-size:.6rem;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(255,255,255,.3);
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;min-height:auto;}
+  .hero-r{height:55vw;min-height:300px;}
+  .hero-img-wrap{clip-path:none;}
+  .hero-badge{left:1rem;bottom:1rem;}
+  .about,.pharma,.location{grid-template-columns:1fr;}
+  .about-vis{height:340px;}
+  .svc-grid{grid-template-columns:1fr 1fr;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .ft-grid{grid-template-columns:1fr 1fr;}
+  .booking-layout{grid-template-columns:1fr;}
+}
+@media(max-width:720px){
+  nav{display:none;}
+  .burger{display:flex;}
+  .mnav{display:flex;}
+  .svc-grid{grid-template-columns:1fr;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .pillars{grid-template-columns:1fr;}
+  .ft-grid{grid-template-columns:1fr;}
+  .ft-bottom{flex-direction:column;text-align:center;}
+  .frow{grid-template-columns:1fr;}
+  .rv-grid{grid-template-columns:1fr;}
+  .rv-cell:nth-child(odd){border-right:none;}
+  .rv-cell{border-bottom:1px solid var(--b)!important;}
+  .fstep,.bk-success{padding:1.4rem 1.2rem;}
+  .bk-card-hd{padding:1rem 1.2rem;}
+  .step-ind{padding:1.2rem 1.2rem 0;}
+}
+
+/* ═══════════════════════════════════════════════
+   REVIEWS SECTION
+═══════════════════════════════════════════════ */
+.reviews{
+  background:var(--w);
+  padding:clamp(5rem,10vw,9rem) clamp(1.5rem,5vw,3.5rem);
+  overflow:hidden;
+}
+.reviews-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:3rem;flex-wrap:wrap;gap:1.5rem;
+}
+.reviews-meta{
+  display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;
+}
+.gmaps-badge{
+  display:flex;align-items:center;gap:.6rem;
+  background:var(--ow);border:1px solid var(--b);
+  padding:.6rem 1rem;border-radius:20px;
+  font-size:.75rem;font-weight:500;color:var(--n2);
+}
+.gmaps-badge svg{flex-shrink:0;}
+.overall-score{
+  display:flex;align-items:center;gap:.75rem;
+}
+.score-num{
+  font-family:var(--fd);font-size:3rem;font-weight:400;
+  color:var(--n);line-height:1;
+}
+.score-detail{display:flex;flex-direction:column;gap:.25rem;}
+.stars-row{display:flex;gap:2px;}
+.star{
+  width:16px;height:16px;
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+.star-full{background:var(--y);}
+.star-half{background:linear-gradient(90deg,var(--y) 50%,#D1D5DB 50%);}
+.star-empty{background:#D1D5DB;}
+.score-count{font-size:.72rem;color:var(--s);}
+
+/* Carousel track */
+.reviews-track-wrap{
+  position:relative;
+  overflow:hidden;
+}
+.reviews-track-wrap::before,
+.reviews-track-wrap::after{
+  content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none;
+}
+.reviews-track-wrap::before{left:0;background:linear-gradient(90deg,var(--w),transparent);}
+.reviews-track-wrap::after{right:0;background:linear-gradient(270deg,var(--w),transparent);}
+
+.reviews-track{
+  display:flex;gap:1.25rem;
+  animation:rtick 40s linear infinite;
+  width:max-content;
+}
+.reviews-track:hover{animation-play-state:paused;}
+@keyframes rtick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+.rev-card{
+  background:var(--ow);
+  border:1px solid var(--b);border-radius:8px;
+  padding:1.5rem 1.6rem;
+  width:300px;flex-shrink:0;
+  position:relative;overflow:hidden;
+  transition:transform .4s var(--expo),box-shadow .4s,border-color .4s;
+}
+.rev-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 16px 48px rgba(0,0,0,.1);
+  border-color:rgba(42,122,86,.25);
+}
+.rev-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--g),var(--y));
+  opacity:0;transition:opacity .4s;
+}
+.rev-card:hover::before{opacity:1;}
+.rev-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;gap:.75rem;}
+.rev-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--g),var(--g2));
+  display:flex;align-items:center;justify-content:center;
+  color:var(--w);font-weight:600;font-size:.9rem;flex-shrink:0;
+}
+.rev-name-wrap{flex:1;}
+.rev-name{font-size:.88rem;font-weight:600;color:var(--n);line-height:1.2;}
+.rev-time{font-size:.68rem;color:var(--s);margin-top:.15rem;}
+.rev-google-icon{flex-shrink:0;margin-top:2px;}
+.rev-stars{display:flex;gap:2px;margin-bottom:.85rem;}
+.rev-text{
+  font-size:.82rem;line-height:1.72;color:var(--n2);
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;
+}
+.rev-rating-badge{
+  display:inline-flex;align-items:center;gap:.3rem;
+  background:var(--gp);color:var(--g1);
+  font-size:.65rem;font-weight:600;letter-spacing:.08em;
+  padding:.22rem .55rem;border-radius:10px;margin-top:.75rem;
+}
+
+/* Rating breakdown bar */
+.rating-breakdown{
+  display:flex;flex-direction:column;gap:.5rem;
+  margin-top:1rem;min-width:200px;
+}
+.rb-row{display:flex;align-items:center;gap:.65rem;}
+.rb-label{font-size:.72rem;color:var(--s);width:28px;text-align:right;flex-shrink:0;}
+.rb-bar-wrap{flex:1;height:6px;background:var(--b);border-radius:3px;overflow:hidden;}
+.rb-bar{height:100%;border-radius:3px;background:var(--y);transition:width 1.2s var(--expo);}
+.rb-count{font-size:.68rem;color:var(--s);width:14px;flex-shrink:0;}
+
+.reviews-cta{
+  display:flex;justify-content:center;margin-top:2.5rem;
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+<div id="spb" role="progressbar" aria-label="Page scroll progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+<div id="cd" aria-hidden="true"></div>
+<div id="cr" aria-hidden="true"></div>
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<header id="hdr" role="banner">
+  <a href="#" class="logo" aria-label="Bophelong Medical Centre — home">
+    <svg class="logo-cross" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="14" y="2" width="10" height="34" rx="2" fill="#2A7A56"/>
+      <rect x="2" y="14" width="34" height="10" rx="2" fill="#2A7A56"/>
+      <rect x="15.5" y="3.5" width="7" height="31" rx="1" fill="#C8A02A" opacity=".4"/>
+      <rect x="3.5" y="15.5" width="31" height="7" rx="1" fill="#C8A02A" opacity=".4"/>
+    </svg>
+    <div class="logo-name">
+      <strong>Bophelong</strong>
+      <span>Medical Centre</span>
+    </div>
+  </a>
+  <nav role="navigation" aria-label="Primary navigation">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#doctors">Our Team</a>
+    <a href="#pharmacy">Pharmacy</a>
+    <a href="#location">Location</a>
+    <a href="#booking" class="nav-book">Book Appointment</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mnav">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<nav class="mnav" id="mnav" role="navigation" aria-label="Mobile navigation">
+  <a href="#about" class="ml">About</a>
+  <a href="#services" class="ml">Services</a>
+  <a href="#doctors" class="ml">Our Team</a>
+  <a href="#pharmacy" class="ml">Pharmacy</a>
+  <a href="#location" class="ml">Location</a>
+  <a href="#booking" class="ml">Book Now</a>
+</nav>
+
+<!-- ══════════════════════ MAIN ══════════════════════ -->
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-l">
+    <div class="hero-tag" aria-hidden="true"><span>Private Healthcare · Kwa Thema, Springs</span></div>
+    <h1 id="h1">Where the<br/><em>community</em><br/>finds care.</h1>
+    <p class="hero-sub">Bophelong Medical Centre is a private multi-discipline medical park on Ngungunyane Street, Kwa Thema — home to a pharmacist, GP, dentist, optometrist, and ear specialists under one roof.</p>
+    <div class="hero-acts">
+      <a href="#booking" class="btn btn-p">
+        <span>Book an Appointment</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#doctors" class="btn btn-o">Meet Our Team</a>
+    </div>
+  </div>
+  <div class="hero-r" aria-hidden="true">
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=1200&auto=format&fit=crop&q=80" alt="Medical centre corridor"/>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-badge">
+      <div class="hbadge-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div class="hbadge-txt">
+        <strong>4+</strong>
+        <span>Specialist Practitioners</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq" aria-hidden="true">
+  <div class="mq-track">
+    <div class="mq-item"><span class="mq-dot"></span><span>Pharmacist on Site</span></div>
+    <div class="mq-item"><span class="mq-dot"></span><span>General Practice</span></div>
+    <div class="mq-item"><span class="mq-dot"></span><span>Dental Services</span></div>
+    <div class="mq-item"><span class="mq-dot"></span><span>Optometry</span></div>
+    <div class="mq-item"><span class="mq-dot"></span><span>Ear Syringing</span></div>
+    <div class="mq-item"><span class="mq-dot"></span><span>Chronic Medication</span></div>
+    <div class="mq-item"><span class="mq-dot"></span><span>18069 Ngungunyane St · Kwa Thema</span></div>
+    <div class="mq-item"><span class="mq-dot"></span><span>Pharmacist on Site</span></div>
+    <div class="mq-item"><span class="mq-dot"></span><span>General Practice</span></div>
+    <div class="mq-item"><span class="mq-dot"></span><span>Dental Services</span></div>
+    <div class="mq-item"><span class="mq-dot"></span><span>Optometry</span></div>
+    <div class="mq-item"><span class="mq-dot"></span><span>Ear Syringing</span></div>
+    <div class="mq-item"><span class="mq-dot"></span><span>Chronic Medication</span></div>
+    <div class="mq-item"><span class="mq-dot"></span><span>18069 Ngungunyane St · Kwa Thema</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about" aria-labelledby="about-h">
+  <div class="about-vis rl">
+    <img class="ab-main" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=900&auto=format&fit=crop&q=80" alt="Doctor consulting a patient"/>
+    <img class="ab-acc" src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=600&auto=format&fit=crop&q=80" alt="Medical team discussion"/>
+    <div class="ab-stat"><strong>15+</strong><span>Years Serving<br/>Kwa Thema</span></div>
+  </div>
+  <div class="about-content rr">
+    <div class="eyebrow"><span>Who We Are</span></div>
+    <h2 class="sec-title" id="about-h">A centre built<br/>for <em>your community.</em></h2>
+    <p>Bophelong Medical Centre is a privately operated medical park at 18069 Ngungunyane Street, Kwa Thema 1575. Independent specialist practitioners operate their own clinics within the centre, bringing comprehensive healthcare under one address — no complicated referrals, no unnecessary travel.</p>
+    <p>From dispensing your chronic medication to treating your teeth, testing your eyes, or clearing your ears — we are here for every stage of your health.</p>
+    <div class="pillars">
+      <div class="pillar rv" data-d="1"><strong>Private Practice</strong><span>Independent doctors maintaining high professional standards.</span></div>
+      <div class="pillar rv" data-d="2"><strong>One Address</strong><span>Multiple disciplines — one convenient location.</span></div>
+      <div class="pillar rv" data-d="3"><strong>Patient-Centred</strong><span>Every consultation tailored to the individual.</span></div>
+      <div class="pillar rv" data-d="4"><strong>Community Focus</strong><span>Proudly serving Kwa Thema and greater Springs.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services" aria-labelledby="svc-h">
+  <div class="svc-header">
+    <div class="rv">
+      <div class="eyebrow"><span>What We Offer</span></div>
+      <h2 class="sec-title" id="svc-h">Clinical services<br/><em>under one roof.</em></h2>
+    </div>
+    <a href="#booking" class="btn btn-o rv" data-d="2">Book a Consultation</a>
+  </div>
+  <div class="svc-grid" role="list">
+    <article class="svc-card rv" data-d="1" role="listitem">
+      <div class="svc-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <h3>General Practice</h3>
+      <p>Acute illness, physical examinations, health certificates, and comprehensive medical consultations by experienced GPs.</p>
+    </article>
+    <article class="svc-card rv" data-d="2" role="listitem">
+      <div class="svc-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Dental Services</h3>
+      <p>Extractions, fillings, scaling, polishing, and full oral health consultations. Dr Molokomme delivers expert dental care on-site.</p>
+    </article>
+    <article class="svc-card rv" data-d="3" role="listitem">
+      <div class="svc-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="4" ry="7"/><path d="M2 12h3M19 12h3"/></svg>
+      </div>
+      <h3>Ear Syringing</h3>
+      <p>Safe, professional ear irrigation by qualified doctors. Instant relief from wax impaction, blocked hearing, and ear discomfort.</p>
+    </article>
+    <article class="svc-card rv" data-d="1" role="listitem">
+      <div class="svc-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/></svg>
+      </div>
+      <h3>Optometry</h3>
+      <p>Full eye examinations, prescriptions, and vision assessments by Dr Molokomme and the optometry team. Know the state of your vision.</p>
+    </article>
+    <article class="svc-card rv" data-d="2" role="listitem">
+      <div class="svc-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0016.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 002 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </div>
+      <h3>Chronic Care</h3>
+      <p>Hypertension, diabetes, asthma management and prescription renewals. Ongoing support for long-term conditions.</p>
+    </article>
+    <article class="svc-card rv" data-d="3" role="listitem">
+      <div class="svc-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6H21M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      </div>
+      <h3>Occupational Health</h3>
+      <p>Pre-employment medicals and fitness certificates. Fast professional turnaround for employers across the Springs area.</p>
+    </article>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="doctors" id="doctors" aria-labelledby="doc-h">
+  <div class="eyebrow rv"><span>Our Practitioners</span></div>
+  <h2 class="sec-title rv" data-d="1" id="doc-h">The team behind<br/><em>your care.</em></h2>
+  <div class="doc-grid">
+
+    <!-- Mr Mabogoana -->
+    <article class="doc-card rv" data-d="1">
+      <div class="doc-card-top">
+        <div class="doc-avatar" aria-hidden="true">MM</div>
+        <div class="doc-badge">Pharmacist</div>
+        <div class="doc-role">Mr</div>
+        <div class="doc-name">Mothabong Thomas<br/>Mabogoana</div>
+      </div>
+      <div class="doc-card-body">
+        <div class="doc-info">
+          <div class="doc-info-row">
+            <div class="doc-info-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3-8.63A2 2 0 012.03 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <span>Phone</span>
+              <p><a href="tel:+27117367838">+27 11 736 7838</a></p>
+            </div>
+          </div>
+          <div class="doc-info-row">
+            <div class="doc-info-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <span>Address</span>
+              <p>Bophelong Medical Centre<br/>18069 Ngungunyane St, Kwa Thema 1575</p>
+            </div>
+          </div>
+        </div>
+        <a href="#booking" class="doc-action">Book Pharmacy Visit</a>
+      </div>
+    </article>
+
+    <!-- Mohlala S T -->
+    <article class="doc-card rv" data-d="2">
+      <div class="doc-card-top">
+        <div class="doc-avatar" aria-hidden="true">MS</div>
+        <div class="doc-badge">General Practitioner</div>
+        <div class="doc-role">Dr</div>
+        <div class="doc-name">Mohlala S T</div>
+      </div>
+      <div class="doc-card-body">
+        <div class="doc-info">
+          <div class="doc-info-row">
+            <div class="doc-info-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3-8.63A2 2 0 012.03 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <span>Phone</span>
+              <p><a href="tel:+237233427233">+237 23 342 7233</a></p>
+            </div>
+          </div>
+          <div class="doc-info-row">
+            <div class="doc-info-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <span>Address</span>
+              <p>Bophelong Medical Centre<br/>Kwa Thema 1575</p>
+            </div>
+          </div>
+        </div>
+        <a href="#booking" class="doc-action">Book Consultation</a>
+      </div>
+    </article>
+
+    <!-- Dr Molokomme — Dentist & Optometrist -->
+    <article class="doc-card rv" data-d="3">
+      <div class="doc-card-top">
+        <div class="doc-avatar" aria-hidden="true">PM</div>
+        <div class="doc-badge">Dentist · Optometrist</div>
+        <div class="doc-role">Dr</div>
+        <div class="doc-name">Phuti Marcus<br/>Molokomme</div>
+      </div>
+      <div class="doc-card-body">
+        <div class="doc-info">
+          <div class="doc-info-row">
+            <div class="doc-info-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3-8.63A2 2 0 012.03 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <span>Phone</span>
+              <p><a href="tel:+27100065252">+27 10 006 5252</a></p>
+            </div>
+          </div>
+          <div class="doc-info-row">
+            <div class="doc-info-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <span>Address</span>
+              <p>Bophelong Medical Centre<br/>18069 Ngungunyane St, Kwa Thema 1575<br/><em style="font-size:.72rem;color:rgba(255,255,255,.45)">Brakpan, Ekurhuleni, Gauteng</em></p>
+            </div>
+          </div>
+        </div>
+        <a href="#booking" class="doc-action">Book Dental / Eye Test</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- PHARMACY -->
+<section class="pharma" id="pharmacy" aria-labelledby="ph-h">
+  <div class="pharma-content rl">
+    <div class="eyebrow"><span>On-Site Pharmacy</span></div>
+    <h2 class="sec-title" id="ph-h">Prescriptions filled<br/><em>on the spot.</em></h2>
+    <p style="font-size:.92rem;line-height:1.82;color:var(--s);margin-top:1.3rem;">Our licensed pharmacy is managed by Mr Mothabong Thomas Mabogoana and is located within the centre. Collect your medication immediately after your consultation — no extra trips, no delays.</p>
+    <div class="pharma-feats">
+      <div class="pharma-feat rv" data-d="1">
+        <div class="pharma-fi" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+        </div>
+        <div><h4>Same-Day Dispensing</h4><p>Medication ready immediately after your consult — no waiting, no extra trips.</p></div>
+      </div>
+      <div class="pharma-feat rv" data-d="2">
+        <div class="pharma-fi" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zM3 9h18M9 21V9"/></svg>
+        </div>
+        <div><h4>Chronic Medication</h4><p>Regular dispensing for hypertension, diabetes, asthma, and other chronic conditions.</p></div>
+      </div>
+      <div class="pharma-feat rv" data-d="3">
+        <div class="pharma-fi" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div><h4>SAPC Registered</h4><p>Fully licensed and regulated dispensary operating in compliance with SAPC standards.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pharma-img rr">
+    <img src="https://images.unsplash.com/photo-1563213126-a4273aed2016?w=900&auto=format&fit=crop&q=80" alt="Pharmacy interior with organised shelving"/>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats" role="region" aria-label="Key statistics">
+  <div class="stat-i rv" data-d="1"><strong data-count="4">4+</strong><span>Specialist Practitioners</span></div>
+  <div class="stat-i rv" data-d="2"><strong data-count="6">6</strong><span>Medical Disciplines</span></div>
+  <div class="stat-i rv" data-d="3"><strong data-count="15">15+</strong><span>Years Serving Kwa Thema</span></div>
+  <div class="stat-i rv" data-d="4"><strong>KT</strong><span>Kwa Thema, Springs, 1575</span></div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews" aria-labelledby="rev-h">
+  <div class="reviews-header">
+    <div class="rv">
+      <div class="eyebrow"><span>Patient Reviews</span></div>
+      <h2 class="sec-title" id="rev-h">What our patients<br/><em>say about us.</em></h2>
+    </div>
+    <div class="reviews-meta rv" data-d="2">
+      <div class="overall-score">
+        <span class="score-num">3.8</span>
+        <div class="score-detail">
+          <div class="stars-row" aria-label="3.8 out of 5 stars">
+            <span class="star star-full" aria-hidden="true"></span>
+            <span class="star star-full" aria-hidden="true"></span>
+            <span class="star star-full" aria-hidden="true"></span>
+            <span class="star star-half" aria-hidden="true"></span>
+            <span class="star star-empty" aria-hidden="true"></span>
+          </div>
+          <div class="rating-breakdown" aria-label="Rating breakdown">
+            <div class="rb-row"><span class="rb-label">5</span><div class="rb-bar-wrap"><div class="rb-bar" style="width:30%" id="rb5"></div></div><span class="rb-count">2</span></div>
+            <div class="rb-row"><span class="rb-label">4</span><div class="rb-bar-wrap"><div class="rb-bar" style="width:60%" id="rb4"></div></div><span class="rb-count">4</span></div>
+            <div class="rb-row"><span class="rb-label">3</span><div class="rb-bar-wrap"><div class="rb-bar" style="width:15%" id="rb3"></div></div><span class="rb-count">1</span></div>
+            <div class="rb-row"><span class="rb-label">1</span><div class="rb-bar-wrap"><div class="rb-bar" style="width:15%" id="rb1"></div></div><span class="rb-count">1</span></div>
+          </div>
+          <span class="score-count">Based on Google Reviews</span>
+        </div>
+      </div>
+      <a href="https://www.google.com/maps/search/Bophelong+Medical+Centre+Kwa+Thema+Springs" target="_blank" rel="noopener noreferrer" class="gmaps-badge" aria-label="View on Google Maps">
+        <!-- Google G icon -->
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+        </svg>
+        View on Google Maps
+      </a>
+    </div>
+  </div>
+
+  <!-- Auto-scrolling carousel -->
+  <div class="reviews-track-wrap" role="region" aria-label="Patient reviews carousel">
+    <div class="reviews-track" id="rev-track">
+
+      <!-- Review 1: Musawenkosi N — 4★ -->
+      <article class="rev-card" aria-label="Review by Musawenkosi N">
+        <div class="rev-top">
+          <div class="rev-avatar" aria-hidden="true">MN</div>
+          <div class="rev-name-wrap">
+            <div class="rev-name">Musawenkosi N.</div>
+            <div class="rev-time">2 years ago · 326 reviews</div>
+          </div>
+          <svg class="rev-google-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+        </div>
+        <div class="rev-stars" aria-label="4 out of 5 stars">
+          <span class="star star-full" aria-hidden="true"></span><span class="star star-full" aria-hidden="true"></span><span class="star star-full" aria-hidden="true"></span><span class="star star-full" aria-hidden="true"></span><span class="star star-empty" aria-hidden="true"></span>
+        </div>
+        <p class="rev-text">The Doctor and Nurses very helpful.</p>
+        <span class="rev-rating-badge">4 / 5</span>
+      </article>
+
+      <!-- Review 2: Craigen S — 4★ -->
+      <article class="rev-card" aria-label="Review by Craigen S">
+        <div class="rev-top">
+          <div class="rev-avatar" aria-hidden="true">CS</div>
+          <div class="rev-name-wrap">
+            <div class="rev-name">Craigen S.</div>
+            <div class="rev-time">5 years ago</div>
+          </div>
+          <svg class="rev-google-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+        </div>
+        <div class="rev-stars" aria-label="4 out of 5 stars">
+          <span class="star star-full" aria-hidden="true"></span><span class="star star-full" aria-hidden="true"></span><span class="star star-full" aria-hidden="true"></span><span class="star star-full" aria-hidden="true"></span><span class="star star-empty" aria-hidden="true"></span>
+        </div>
+        <p class="rev-text">Opens 7 days a week to cater everyday health needs. Doctors are always there and helpful.</p>
+        <span class="rev-rating-badge">4 / 5</span>
+      </article>
+
+      <!-- Review 3: Lesego D — 5★ -->
+      <article class="rev-card" aria-label="Review by Lesego D">
+        <div class="rev-top">
+          <div class="rev-avatar" style="background:linear-gradient(135deg,#C8A02A,#ECC84A);" aria-hidden="true">LD</div>
+          <div class="rev-name-wrap">
+            <div class="rev-name">Lesego D.</div>
+            <div class="rev-time">5 years ago · 5 reviews</div>
+          </div>
+          <svg class="rev-google-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+        </div>
+        <div class="rev-stars" aria-label="5 out of 5 stars">
+          <span class="star star-full" aria-hidden="true"></span><span class="star star-full" aria-hidden="true"></span><span class="star star-full" aria-hidden="true"></span><span class="star star-full" aria-hidden="true"></span><span class="star star-full" aria-hidden="true"></span>
+        </div>
+        <p class="rev-text">Dr examined me and answered questions about all I needed to know. Very thorough and professional throughout.</p>
+        <span class="rev-rating-badge">5 / 5</span>
+      </article>
+
+      <!-- Review 4: Ruth V — 4★ -->
+      <article class="rev-card" aria-label="Review by Ruth V">
+        <div class="rev-top">
+          <div class="rev-avatar" aria-hidden="true">RV</div>
+          <div class="rev-name-wrap">
+            <div class="rev-name">Ruth V.</div>
+            <div class="rev-time">11 months ago · 12 reviews</div>
+          </div>
+          <svg class="rev-google-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+        </div>
+        <div class="rev-stars" aria-label="4 out of 5 stars">
+          <span class="star star-full" aria-hidden="true"></span><span class="star star-full" aria-hidden="true"></span><span class="star star-full" aria-hidden="true"></span><span class="star star-full" aria-hidden="true"></span><span class="star star-empty" aria-hidden="true"></span>
+        </div>
+        <p class="rev-text">Good service but when it comes to supplying medication for some medical aid patients it's not ideal. Room for improvement on the pharmacy side for certain schemes.</p>
+        <span class="rev-rating-badge">4 / 5</span>
+      </article>
+
+      <!-- Review 5: kLAUS M — 3★ -->
+      <article class="rev-card" aria-label="Review by kLAUS M">
+        <div class="rev-top">
+          <div class="rev-avatar" style="background:linear-gradient(135deg,#4B5563,#6B7280);" aria-hidden="true">KM</div>
+          <div class="rev-name-wrap">
+            <div class="rev-name">kLAUS M.</div>
+            <div class="rev-time">6 years ago · 21 reviews</div>
+          </div>
+          <svg class="rev-google-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+        </div>
+        <div class="rev-stars" aria-label="3 out of 5 stars">
+          <span class="star star-full" aria-hidden="true"></span><span class="star star-full" aria-hidden="true"></span><span class="star star-full" aria-hidden="true"></span><span class="star star-empty" aria-hidden="true"></span><span class="star star-empty" aria-hidden="true"></span>
+        </div>
+        <p class="rev-text">Great service. There is room for improvement but overall a solid facility for the community.</p>
+        <span class="rev-rating-badge">3 / 5</span>
+      </article>
+
+      <!-- Review 6: Dikeledi M — 1★ -->
+      <article class="rev-card" aria-label="Review by Dikeledi M">
+        <div class="rev-top">
+          <div class="rev-avatar" style="background:linear-gradient(135deg,#991B1B,#DC2626);" aria-hidden="true">DM</div>
+          <div class="rev-name-wrap">
+            <div class="rev-name">Dikeledi M.</div>
+            <div class="rev-time">4 months ago · 4 reviews</div>
+          </div>
+          <svg class="rev-google-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+        </div>
+        <div class="rev-stars" aria-label="1 out of 5 stars">
+          <span class="star star-full" aria-hidden="true"></span><span class="star star-empty" aria-hidden="true"></span><span class="star star-empty" aria-hidden="true"></span><span class="star star-empty" aria-hidden="true"></span><span class="star star-empty" aria-hidden="true"></span>
+        </div>
+        <p class="rev-text">Worst service ever — waiting over 2 hours without explanation. Receptionists' customer service needs serious attention. They really need to do better.</p>
+        <span class="rev-rating-badge" style="background:#FEE2E2;color:#991B1B;">1 / 5</span>
+      </article>
+
+      <!-- Duplicate set for seamless loop -->
+      <article class="rev-card" aria-hidden="true">
+        <div class="rev-top"><div class="rev-avatar" aria-hidden="true">MN</div><div class="rev-name-wrap"><div class="rev-name">Musawenkosi N.</div><div class="rev-time">2 years ago · 326 reviews</div></div></div>
+        <div class="rev-stars"><span class="star star-full"></span><span class="star star-full"></span><span class="star star-full"></span><span class="star star-full"></span><span class="star star-empty"></span></div>
+        <p class="rev-text">The Doctor and Nurses very helpful.</p>
+        <span class="rev-rating-badge">4 / 5</span>
+      </article>
+      <article class="rev-card" aria-hidden="true">
+        <div class="rev-top"><div class="rev-avatar" aria-hidden="true">CS</div><div class="rev-name-wrap"><div class="rev-name">Craigen S.</div><div class="rev-time">5 years ago</div></div></div>
+        <div class="rev-stars"><span class="star star-full"></span><span class="star star-full"></span><span class="star star-full"></span><span class="star star-full"></span><span class="star star-empty"></span></div>
+        <p class="rev-text">Opens 7 days a week to cater everyday health needs. Doctors are always there and helpful.</p>
+        <span class="rev-rating-badge">4 / 5</span>
+      </article>
+      <article class="rev-card" aria-hidden="true">
+        <div class="rev-top"><div class="rev-avatar" style="background:linear-gradient(135deg,#C8A02A,#ECC84A);" aria-hidden="true">LD</div><div class="rev-name-wrap"><div class="rev-name">Lesego D.</div><div class="rev-time">5 years ago · 5 reviews</div></div></div>
+        <div class="rev-stars"><span class="star star-full"></span><span class="star star-full"></span><span class="star star-full"></span><span class="star star-full"></span><span class="star star-full"></span></div>
+        <p class="rev-text">Dr examined me and answered questions about all I needed to know.</p>
+        <span class="rev-rating-badge">5 / 5</span>
+      </article>
+      <article class="rev-card" aria-hidden="true">
+        <div class="rev-top"><div class="rev-avatar" aria-hidden="true">RV</div><div class="rev-name-wrap"><div class="rev-name">Ruth V.</div><div class="rev-time">11 months ago · 12 reviews</div></div></div>
+        <div class="rev-stars"><span class="star star-full"></span><span class="star star-full"></span><span class="star star-full"></span><span class="star star-full"></span><span class="star star-empty"></span></div>
+        <p class="rev-text">Good service but when it comes to supplying medication for some medical aid patients it's not ideal.</p>
+        <span class="rev-rating-badge">4 / 5</span>
+      </article>
+      <article class="rev-card" aria-hidden="true">
+        <div class="rev-top"><div class="rev-avatar" style="background:linear-gradient(135deg,#4B5563,#6B7280);" aria-hidden="true">KM</div><div class="rev-name-wrap"><div class="rev-name">kLAUS M.</div><div class="rev-time">6 years ago · 21 reviews</div></div></div>
+        <div class="rev-stars"><span class="star star-full"></span><span class="star star-full"></span><span class="star star-full"></span><span class="star star-empty"></span><span class="star star-empty"></span></div>
+        <p class="rev-text">Great service. There is room for improvement but overall a solid facility for the community.</p>
+        <span class="rev-rating-badge">3 / 5</span>
+      </article>
+      <article class="rev-card" aria-hidden="true">
+        <div class="rev-top"><div class="rev-avatar" style="background:linear-gradient(135deg,#991B1B,#DC2626);" aria-hidden="true">DM</div><div class="rev-name-wrap"><div class="rev-name">Dikeledi M.</div><div class="rev-time">4 months ago · 4 reviews</div></div></div>
+        <div class="rev-stars"><span class="star star-full"></span><span class="star star-empty"></span><span class="star star-empty"></span><span class="star star-empty"></span><span class="star star-empty"></span></div>
+        <p class="rev-text">Worst service ever — waiting over 2 hours without explanation.</p>
+        <span class="rev-rating-badge" style="background:#FEE2E2;color:#991B1B;">1 / 5</span>
+      </article>
+
+    </div>
+  </div>
+
+  <div class="reviews-cta rv" data-d="2">
+    <a href="https://www.google.com/maps/search/Bophelong+Medical+Centre+Kwa+Thema+Springs" target="_blank" rel="noopener noreferrer" class="btn btn-o" aria-label="Leave a review on Google Maps">
+      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+      </svg>
+      <span>Leave a Review on Google</span>
+    </a>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location" aria-labelledby="loc-h">
+  <div class="loc-content">
+    <div class="eyebrow rv"><span>Find Us</span></div>
+    <h2 class="sec-title rv" data-d="1" id="loc-h">Visit us in<br/><em>Kwa Thema.</em></h2>
+    <div class="loc-items">
+      <div class="loc-item rv" data-d="1">
+        <div class="loc-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <h4>Address</h4>
+          <p><a href="https://www.google.com/maps/search/Bophelong+Medical+Centre+18069+Ngungunyane+Street+Kwathema+Springs+1575" target="_blank" rel="noopener noreferrer" aria-label="Open address in Google Maps">18069 Ngungunyane Street<br/>Kwa Thema, Springs, 1575<br/>Brakpan, Ekurhuleni, Gauteng</a></p>
+        </div>
+      </div>
+      <div class="loc-item rv" data-d="2">
+        <div class="loc-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3-8.63A2 2 0 012.03 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div>
+          <h4>Phone Numbers</h4>
+          <p>
+            Pharmacy: <a href="tel:+27117367838">+27 11 736 7838</a><br/>
+            Dental / Optometry: <a href="tel:+27100065252">+27 10 006 5252</a><br/>
+            GP: <a href="tel:+237233427233">+237 23 342 7233</a>
+          </p>
+        </div>
+      </div>
+      <div class="loc-item rv" data-d="3">
+        <div class="loc-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <h4>Hours</h4>
+          <p>Monday – Friday: 08:00 – 17:00<br/>Saturday: 08:00 – 13:00<br/><span style="font-size:.8rem;color:var(--s)">Individual practitioner hours may vary.</span></p>
+        </div>
+      </div>
+      <div class="loc-item rv" data-d="4">
+        <div class="loc-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <h4>Medical Aid</h4>
+          <p>Most major SA medical aids accepted. Confirm with your practitioner on booking.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="map-wrap rr">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3577!2d28.379!3d-26.296!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDE3JzQ1LjYiUyAyOMKwMjInNDQuNCJF!5e0!3m2!1sen!2sza!4v1234"
+      title="Map showing Bophelong Medical Centre at 18069 Ngungunyane Street, Kwa Thema"
+      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking" aria-labelledby="bk-h">
+  <div class="booking-layout">
+
+    <div class="booking-info rl">
+      <div class="eyebrow"><span>Book an Appointment</span></div>
+      <h2 class="sec-title" id="bk-h">Reserve your<br/><em>consultation.</em></h2>
+      <p>Fill in the form to send an appointment request directly to your chosen practitioner at Bophelong Medical Centre. Your South African ID number is required for patient verification.</p>
+      <div class="bk-pts">
+        <div class="bk-pt">
+          <div class="bk-pi" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <span>Your ID number is handled securely in accordance with POPIA.</span>
+        </div>
+        <div class="bk-pt">
+          <div class="bk-pi" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <span>A booking confirmation is emailed to you once submitted.</span>
+        </div>
+        <div class="bk-pt">
+          <div class="bk-pi" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <span>Please arrive 10 minutes before your appointment time.</span>
+        </div>
+      </div>
+      <a href="https://www.google.com/maps/search/Bophelong+Medical+Centre+18069+Ngungunyane+Street+Kwathema+Springs+1575" target="_blank" rel="noopener noreferrer" class="bk-maplink" aria-label="Get directions on Google Maps">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        18069 Ngungunyane Street, Kwa Thema 1575
+      </a>
+    </div>
+
+    <div class="bk-card rr">
+      <div class="bk-card-hd">
+        <svg width="20" height="20" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <rect x="14" y="2" width="10" height="34" rx="2" fill="#2A7A56"/>
+          <rect x="2" y="14" width="34" height="10" rx="2" fill="#2A7A56"/>
+          <rect x="15.5" y="3.5" width="7" height="31" rx="1" fill="#C8A02A" opacity=".4"/>
+          <rect x="3.5" y="15.5" width="31" height="7" rx="1" fill="#C8A02A" opacity=".4"/>
+        </svg>
+        <span>Appointment Request</span>
+      </div>
+
+      <div id="bk-wrap">
+        <!-- Step indicator -->
+        <div class="step-ind" aria-label="Form progress">
+          <div class="step-it active" id="si1"><span class="step-num">1</span><span class="step-lbl">Personal</span></div>
+          <div class="step-cn" id="sc1"></div>
+          <div class="step-it" id="si2"><span class="step-num">2</span><span class="step-lbl">Appointment</span></div>
+          <div class="step-cn" id="sc2"></div>
+          <div class="step-it" id="si3"><span class="step-num">3</span><span class="step-lbl">Confirm</span></div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="fstep" id="fs1" aria-live="polite">
+          <h3 class="step-title">Personal Details</h3>
+
+          <div class="fg">
+            <label class="flbl" for="fn">Full Name <span class="freq" aria-hidden="true">*</span></label>
+            <div class="fwrap">
+              <svg class="ficon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" id="fn" class="fi" placeholder="e.g. Thabo Mokoena" autocomplete="name" required aria-required="true"/>
+            </div>
+            <span class="ferr" id="en" role="alert"></span>
+          </div>
+
+          <div class="fg">
+            <label class="flbl" for="fe">Email Address <span class="freq" aria-hidden="true">*</span></label>
+            <div class="fwrap">
+              <svg class="ficon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <input type="email" id="fe" class="fi" placeholder="you@example.com" autocomplete="email" required aria-required="true"/>
+            </div>
+            <span class="ferr" id="ee" role="alert"></span>
+          </div>
+
+          <div class="fg">
+            <label class="flbl" for="fid">
+              SA ID Number <span class="freq" aria-hidden="true">*</span>
+              <button type="button" class="id-tip-btn" id="ittb" aria-label="Why do we need your ID number?">?</button>
+            </label>
+            <div class="id-tip" id="itt" role="tooltip" aria-hidden="true">
+              Your 13-digit SA ID number is used to verify your identity and link your booking to your patient file. It is not shared with third parties and is handled under POPIA.
+            </div>
+            <div class="fwrap">
+              <svg class="ficon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              <input type="text" id="fid" class="fi" placeholder="0000000000000" maxlength="13" inputmode="numeric" pattern="\d{13}" required aria-required="true" aria-describedby="idhint"/>
+            </div>
+            <span class="fhint" id="idhint">13 digits, no spaces or dashes</span>
+            <span class="ferr" id="eid" role="alert"></span>
+            <div class="id-dob" id="iddob" aria-live="polite"></div>
+          </div>
+
+          <div class="fg">
+            <label class="flbl" for="fp">Phone Number</label>
+            <div class="fwrap">
+              <svg class="ficon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3-8.63A2 2 0 012.03 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+              <input type="tel" id="fp" class="fi" placeholder="0XX XXX XXXX" autocomplete="tel"/>
+            </div>
+          </div>
+
+          <button type="button" class="btn-next" id="s1n">
+            <span>Continue</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="fstep hidden" id="fs2" aria-live="polite">
+          <h3 class="step-title">Appointment Details</h3>
+
+          <div class="fg">
+            <label class="flbl" for="fdr">Choose Practitioner <span class="freq" aria-hidden="true">*</span></label>
+            <div class="fwrap sel-wrap">
+              <svg class="ficon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <select id="fdr" class="fi fsel" required aria-required="true">
+                <option value="">Select practitioner...</option>
+                <option value="Mr Mothabong Thomas Mabogoana (Pharmacist) — +27 11 736 7838">Mr M T Mabogoana — Pharmacist</option>
+                <option value="Dr Mohlala S T (General Practitioner) — +237 23 342 7233">Dr Mohlala S T — General Practitioner</option>
+                <option value="Dr Phuti Marcus Molokomme (Dentist / Optometrist) — +27 10 006 5252">Dr P M Molokomme — Dentist / Optometrist</option>
+              </select>
+              <svg class="sarr" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <span class="ferr" id="edr" role="alert"></span>
+          </div>
+
+          <div class="fg">
+            <label class="flbl" for="fsv">Service Required <span class="freq" aria-hidden="true">*</span></label>
+            <div class="fwrap sel-wrap">
+              <svg class="ficon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <select id="fsv" class="fi fsel" required aria-required="true">
+                <option value="">Select service...</option>
+                <option value="General Consultation (GP)">General Consultation (GP)</option>
+                <option value="Dental — Filling / Extraction">Dental — Filling / Extraction</option>
+                <option value="Dental — Scaling & Polishing">Dental — Scaling &amp; Polishing</option>
+                <option value="Eye Test / Optometry">Eye Test / Optometry</option>
+                <option value="Ear Syringing">Ear Syringing</option>
+                <option value="Chronic Care / Prescription Renewal">Chronic Care / Prescription Renewal</option>
+                <option value="Pharmacy Consultation">Pharmacy Consultation</option>
+                <option value="Occupational Health Certificate">Occupational Health Certificate</option>
+                <option value="Other">Other</option>
+              </select>
+              <svg class="sarr" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <span class="ferr" id="esv" role="alert"></span>
+          </div>
+
+          <div class="frow">
+            <div class="fg">
+              <label class="flbl" for="fdt">Preferred Date <span class="freq" aria-hidden="true">*</span></label>
+              <div class="fwrap">
+                <svg class="ficon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <input type="date" id="fdt" class="fi" required aria-required="true"/>
+              </div>
+              <span class="ferr" id="edt" role="alert"></span>
+            </div>
+            <div class="fg">
+              <label class="flbl" for="ftm">Preferred Time <span class="freq" aria-hidden="true">*</span></label>
+              <div class="fwrap sel-wrap">
+                <svg class="ficon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <select id="ftm" class="fi fsel" required aria-required="true">
+                  <option value="">Time...</option>
+                  <option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option>
+                  <option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option>
+                  <option>12:00</option><option>13:00</option><option>13:30</option><option>14:00</option>
+                  <option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option>
+                  <option>16:30</option>
+                </select>
+                <svg class="sarr" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <span class="ferr" id="etm" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="fg">
+            <label class="flbl" for="fma">Medical Aid</label>
+            <div class="fwrap">
+              <svg class="ficon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              <input type="text" id="fma" class="fi" placeholder="e.g. Discovery, Bonitas, Medihelp..."/>
+            </div>
+          </div>
+
+          <div class="fg">
+            <label class="flbl" for="fnt">Additional Notes</label>
+            <div class="fwrap ta-wrap">
+              <svg class="ficon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <textarea id="fnt" class="fi fta" rows="3" placeholder="Briefly describe your symptoms or reason for visiting (optional)..."></textarea>
+            </div>
+          </div>
+
+          <div class="row-btns">
+            <button type="button" class="btn-back" id="s2b">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+              Back
+            </button>
+            <button type="button" class="btn-next" id="s2n">
+              <span>Review Booking</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="fstep hidden" id="fs3" aria-live="polite">
+          <h3 class="step-title">Review &amp; Confirm</h3>
+          <p class="rv-sub">Please review your details before submitting.</p>
+          <div class="rv-grid" id="rvg" aria-label="Booking summary"></div>
+          <div class="pnote">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Your ID number is partially masked below and handled in compliance with the Protection of Personal Information Act (POPIA).
+          </div>
+          <div class="row-btns">
+            <button type="button" class="btn-back" id="s3b">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+              Edit
+            </button>
+            <button type="button" class="btn-sub" id="subbtn">
+              <span id="sublbl">Confirm Booking</span>
+              <span class="spin" id="subspin" aria-hidden="true"></span>
+              <svg id="subico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="bk-success hidden" id="bksucc" aria-live="assertive">
+        <div class="succ-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h3>Booking Submitted</h3>
+        <p id="succmsg">Your appointment request has been received. Check your email inbox for a confirmation message.</p>
+        <button type="button" class="btn-back" id="baBtn" style="margin-top:1.2rem;">Book Another</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer role="contentinfo">
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <a href="#" class="logo" aria-label="Bophelong Medical Centre">
+        <svg width="32" height="32" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <rect x="14" y="2" width="10" height="34" rx="2" fill="#2A7A56"/>
+          <rect x="2" y="14" width="34" height="10" rx="2" fill="#2A7A56"/>
+          <rect x="15.5" y="3.5" width="7" height="31" rx="1" fill="#C8A02A" opacity=".4"/>
+          <rect x="3.5" y="15.5" width="31" height="7" rx="1" fill="#C8A02A" opacity=".4"/>
+        </svg>
+        <div class="logo-name">
+          <strong>Bophelong</strong>
+          <span>Medical Centre</span>
+        </div>
+      </a>
+      <p>A private multi-discipline medical park at 18069 Ngungunyane Street, Kwa Thema, Springs 1575 — serving our community every day.</p>
+    </div>
+    <div class="ft-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">General Practice</a></li>
+        <li><a href="#services">Dental Services</a></li>
+        <li><a href="#services">Optometry</a></li>
+        <li><a href="#services">Ear Syringing</a></li>
+        <li><a href="#pharmacy">Pharmacy</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Practitioners</h5>
+      <ul>
+        <li><a href="#doctors">Mr M T Mabogoana</a></li>
+        <li><a href="#doctors">Dr Mohlala S T</a></li>
+        <li><a href="#doctors">Dr P M Molokomme</a></li>
+        <li><a href="#booking">Book Appointment</a></li>
+        <li><a href="#location">Find Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <p>© 2025 Bophelong Medical Centre, Kwa Thema. All rights reserved.</p>
+    <div class="ft-acc">
+      <span class="acc-b">HPCSA</span>
+      <span class="acc-b">SAPC</span>
+      <span class="acc-b">POPIA</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════ SCRIPTS ══════════════════════ -->
+<script>
+/* ── Cursor ── */
+const cd = document.getElementById('cd'), cr = document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px';});
+function lerp(a,b,t){return a+(b-a)*t;}
+(function loop(){rx=lerp(rx,mx,.12);ry=lerp(ry,my,.12);cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,select,input,textarea').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
+});
+
+/* ── Scroll progress & header ── */
+const spb=document.getElementById('spb'),hdr=document.getElementById('hdr');
+window.addEventListener('scroll',()=>{
+  const p=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  spb.style.width=p+'%';spb.setAttribute('aria-valuenow',Math.round(p));
+  hdr.classList.toggle('sc',window.scrollY>40);
+},{passive:true});
+
+/* ── Burger ── */
+const burger=document.getElementById('burger'),mnav=document.getElementById('mnav');
+let mopen=false;
+burger.addEventListener('click',()=>{
+  mopen=!mopen;mnav.classList.toggle('open',mopen);burger.setAttribute('aria-expanded',mopen);
+  const sp=burger.querySelectorAll('span');
+  if(mopen){sp[0].style.transform='translateY(6.5px) rotate(45deg)';sp[1].style.opacity='0';sp[2].style.transform='translateY(-6.5px) rotate(-45deg)';}
+  else{sp.forEach(s=>{s.style.transform='';s.style.opacity='';});}
+});
+document.querySelectorAll('.ml').forEach(a=>a.addEventListener('click',()=>{
+  mopen=false;mnav.classList.remove('open');burger.setAttribute('aria-expanded','false');
+  burger.querySelectorAll('span').forEach(s=>{s.style.transform='';s.style.opacity='';});
+}));
+
+/* ── Scroll Reveal ── */
+const revEls=document.querySelectorAll('.rv,.rl,.rr,.rs');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}});
+},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+revEls.forEach(el=>obs.observe(el));
+
+/* ── Parallax hero ── */
+const heroImg=document.querySelector('.hero-img-wrap img');
+if(heroImg){window.addEventListener('scroll',()=>{if(window.scrollY<window.innerHeight*1.5)heroImg.style.transform=`scale(1.1) translateY(${window.scrollY*.06}px)`;},{passive:true});}
+
+/* ── Smooth anchors ── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
+});
+
+/* ── Stat counters ── */
+function countUp(el,target,dur=1600){
+  let start=null;const num=parseInt(target);if(isNaN(num))return;
+  const plus=el.textContent.includes('+');
+  const step=ts=>{if(!start)start=ts;const p=Math.min((ts-start)/dur,1);const e=1-Math.pow(1-p,3);el.textContent=Math.round(e*num)+(plus?'+':'');if(p<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);
+}
+const statObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const strong=e.target.querySelector('strong[data-count]');
+      if(strong)countUp(strong,strong.getAttribute('data-count'));
+      statObs.unobserve(e.target);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('.stat-i').forEach(el=>statObs.observe(el));
+
+/* ════════════════════════════════════════
+   BOOKING FORM
+════════════════════════════════════════ */
+const G=id=>document.getElementById(id);
+
+/* SA ID validation (Luhn) */
+function validateID(id){
+  if(!/^\d{13}$/.test(id))return{ok:false,msg:'Must be exactly 13 digits.'};
+  let sum=0;
+  for(let i=0;i<13;i++){let d=parseInt(id[i]);if(i%2===1){d*=2;if(d>9)d-=9;}sum+=d;}
+  if(sum%10!==0)return{ok:false,msg:'This ID number appears invalid. Please check it.'};
+  return{ok:true};
+}
+function dobFromID(id){
+  if(id.length<6)return null;
+  const yy=id.substring(0,2),mm=id.substring(2,4),dd=id.substring(4,6);
+  const now=new Date();const fullY=parseInt(yy)<=(now.getFullYear()%100)?'20'+yy:'19'+yy;
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const mi=parseInt(mm)-1;if(mi<0||mi>11)return null;
+  return dd+' '+months[mi]+' '+fullY;
+}
+function ageFromID(id){
+  if(id.length<6)return null;
+  const yy=parseInt(id.substring(0,2)),mm=parseInt(id.substring(2,4))-1,dd=parseInt(id.substring(4,6));
+  const year=yy<=(new Date().getFullYear()%100)?2000+yy:1900+yy;
+  const dob=new Date(year,mm,dd);const now=new Date();
+  let age=now.getFullYear()-dob.getFullYear();
+  if(now<new Date(now.getFullYear(),dob.getMonth(),dob.getDate()))age--;
+  return age;
+}
+
+/* Field helpers */
+function setErr(fid,eid,msg){const f=G(fid);if(f){f.classList.add('err');f.classList.remove('ok');}const e=G(eid);if(e)e.textContent=msg;}
+function clrErr(fid,eid){const f=G(fid);if(f){f.classList.remove('err');f.classList.add('ok');}const e=G(eid);if(e)e.textContent='';}
+
+/* Step control */
+function showStep(n){
+  [1,2,3].forEach(i=>{const s=G('fs'+i);if(s)s.classList.toggle('hidden',i!==n);});
+  [1,2,3].forEach(i=>{
+    const el=G('si'+i);el.classList.remove('active','done');
+    if(i<n)el.classList.add('done');if(i===n)el.classList.add('active');
+  });
+  ['sc1','sc2'].forEach((id,i)=>{const el=G(id);if(el)el.classList.toggle('filled',n>i+1);});
+}
+
+/* Live ID input */
+const idInp=G('fid'),dobDiv=G('iddob');
+idInp.addEventListener('input',()=>{
+  let v=idInp.value.replace(/\D/g,'').substring(0,13);idInp.value=v;
+  const dob=dobFromID(v);
+  if(v.length>=6&&dob){const age=ageFromID(v);dobDiv.textContent='Date of Birth: '+dob+(age!==null?' ('+age+' years old)':'');}
+  else dobDiv.textContent='';
+  if(v.length===13){const r=validateID(v);if(r.ok)clrErr('fid','eid');else{setErr('fid','eid',r.msg);dobDiv.textContent='';}}
+  else if(v.length>0){G('fid').classList.remove('err','ok');G('eid').textContent='';}
+});
+
+/* ID tooltip */
+const ittb=G('ittb'),itt=G('itt');
+ittb.addEventListener('click',()=>{const v=itt.classList.toggle('vis');itt.setAttribute('aria-hidden',!v);});
+document.addEventListener('click',e=>{if(!ittb.contains(e.target)&&!itt.contains(e.target)){itt.classList.remove('vis');itt.setAttribute('aria-hidden','true');}});
+
+/* Date min */
+const dtInp=G('fdt');
+const today=new Date();
+dtInp.min=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+
+/* Step 1 next */
+G('s1n').addEventListener('click',()=>{
+  let ok=true;
+  const nm=G('fn').value.trim(),em=G('fe').value.trim(),id=G('fid').value.trim();
+  if(!nm){setErr('fn','en','Please enter your full name.');ok=false;}else clrErr('fn','en');
+  if(!em||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){setErr('fe','ee','Please enter a valid email address.');ok=false;}else clrErr('fe','ee');
+  const r=validateID(id);
+  if(!id){setErr('fid','eid','Your SA ID number is required.');ok=false;}
+  else if(!r.ok){setErr('fid','eid',r.msg);ok=false;}else clrErr('fid','eid');
+  if(ok)showStep(2);else{const f=document.querySelector('.fi.err');if(f)f.focus();}
+});
+
+/* Step 2 back/next */
+G('s2b').addEventListener('click',()=>showStep(1));
+G('s2n').addEventListener('click',()=>{
+  let ok=true;
+  if(!G('fdr').value){setErr('fdr','edr','Please select a practitioner.');ok=false;}else clrErr('fdr','edr');
+  if(!G('fsv').value){setErr('fsv','esv','Please select a service.');ok=false;}else clrErr('fsv','esv');
+  if(!G('fdt').value){setErr('fdt','edt','Please choose a preferred date.');ok=false;}
+  else{
+    const d=new Date(G('fdt').value);
+    if(d.getDay()===0){setErr('fdt','edt','We are closed on Sundays.');ok=false;}else clrErr('fdt','edt');
+  }
+  if(!G('ftm').value){setErr('ftm','etm','Please choose a time.');ok=false;}else clrErr('ftm','etm');
+  if(ok){buildReview();showStep(3);}
+});
+
+/* Review */
+function buildReview(){
+  const id=G('fid').value;
+  const masked=id.substring(0,6)+'*****'+id.substring(11);
+  const dob=dobFromID(id)||'—';
+  let nd=G('fdt').value;
+  try{const d=new Date(nd+'T00:00:00');nd=d.toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}catch(e){}
+  const rows=[
+    {l:'Full Name',v:G('fn').value},
+    {l:'Email',v:G('fe').value},
+    {l:'ID Number',v:masked,cls:'idc'},
+    {l:'Date of Birth',v:dob},
+    {l:'Practitioner',v:G('fdr').value.split(' — ')[0]},
+    {l:'Service',v:G('fsv').value},
+    {l:'Date',v:nd},
+    {l:'Time',v:G('ftm').value},
+    {l:'Medical Aid',v:G('fma').value||'None / Self-pay'},
+    {l:'Phone',v:G('fp').value||'Not provided'},
+  ];
+  G('rvg').innerHTML=rows.map(r=>`<div class="rv-cell ${r.cls||''}"><label>${r.l}</label><span>${r.v}</span></div>`).join('');
+}
+
+/* Step 3 back + submit */
+G('s3b').addEventListener('click',()=>showStep(2));
+G('subbtn').addEventListener('click',()=>{
+  const btn=G('subbtn');btn.disabled=true;
+  G('sublbl').textContent='Sending...';G('subspin').classList.add('on');G('subico').style.display='none';
+  const nm=G('fn').value,em=G('fe').value,id=G('fid').value;
+  const dr=G('fdr').value,sv=G('fsv').value,dt=G('fdt').value,tm=G('ftm').value;
+  const nt=G('fnt').value,ma=G('fma').value||'None / Self-pay',ph=G('fp').value||'Not provided';
+  const dob=dobFromID(id)||'Unknown';
+  const subj=encodeURIComponent('Appointment Request — '+nm+' ('+sv+')');
+  const body=encodeURIComponent(
+    'BOPHELONG MEDICAL CENTRE — APPOINTMENT REQUEST\n'+'='.repeat(48)+'\n\n'+
+    'Patient Name:      '+nm+'\n'+
+    'Email:             '+em+'\n'+
+    'Phone:             '+ph+'\n'+
+    'SA ID Number:      '+id+'\n'+
+    'Date of Birth:     '+dob+'\n'+
+    'Medical Aid:       '+ma+'\n\n'+
+    'Practitioner:      '+dr+'\n'+
+    'Service Required:  '+sv+'\n'+
+    'Preferred Date:    '+dt+'\n'+
+    'Preferred Time:    '+tm+'\n\n'+
+    'Notes:\n'+(nt||'None')+'\n\n'+
+    '='.repeat(48)+'\nSubmitted via Bophelong Medical Centre website.\n'
+  );
+  setTimeout(()=>{
+    window.location.href='mailto:info@bophelongmedical.co.za?subject='+subj+'&body='+body;
+    G('bk-wrap').classList.add('hidden');G('bksucc').classList.remove('hidden');
+    G('succmsg').textContent='Your appointment request for '+sv+' with '+dr.split(' — ')[0]+' on '+dt+' at '+tm+' has been prepared. Your email client has opened — send the message to complete your booking. We will confirm within one business day.';
+  },1500);
+});
+
+G('baBtn').addEventListener('click',()=>{
+  G('bksucc').classList.add('hidden');G('bk-wrap').classList.remove('hidden');
+  ['fn','fe','fid','fp','fdr','fsv','fdt','ftm','fma','fnt'].forEach(id=>{const el=G(id);if(el)el.value='';});
+  document.querySelectorAll('.fi').forEach(el=>el.classList.remove('err','ok'));
+  document.querySelectorAll('.ferr').forEach(el=>el.textContent='');
+  dobDiv.textContent='';showStep(1);
+  G('subbtn').disabled=false;G('sublbl').textContent='Confirm Booking';
+  G('subspin').classList.remove('on');G('subico').style.display='';
+});
+</script>
+</body>
+</html>
